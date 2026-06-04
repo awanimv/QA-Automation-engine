@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Secrets & local config overrides
+.env
+.env.local
+*.local.yaml
+*.local.json
+
+# Playwright persistent auth context (contains live session / tokens — NEVER commit)
+.auth/
+auth-data/
+storageState.json
+
+# Captured artifacts (may contain tokens or PII)
+captures/
+out/
+*.capture.json
+
+# LLM-generated specs (review then rename to keep; raw generations are noise)
+specs/*.generated.yaml
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+node_modules/
+captures/
+out/
+specs/*.generated.yaml
+specs/*.generated.raw.txt
+specs/parse-*.json
+specs/parse-*.raw.txt
+specs/tsd.docx
+.env
+auth/
+*.local.yaml

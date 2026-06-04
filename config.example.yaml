@@ -1,0 +1,103 @@
+# =============================================================================
+# AJO Journey QA — configuration
+# =============================================================================
+# Copy this file to `config.yaml` and edit the values below.
+# `config.yaml` is gitignored only if you add it; secrets (tokens) are NEVER
+# stored here — they are lifted live from your browser session at runtime.
+#
+# IMPORTANT: Several values below are PLACEHOLDERS that you must fill in after
+# running `discover`. They are marked with  <<< FILL IN AFTER DISCOVERY >>>.
+# Do NOT trust the defaults to be correct for your region/tenant.
+# =============================================================================
+
+# --- AJO UI / SSO ---------------------------------------------------------
+# The Experience Cloud shell you log into by hand. Region-agnostic.
+uiBaseUrl: "https://experience.adobe.com"
+
+# Where AJO's journeys UI lives. Used by `discover` and the UI fallback to
+# navigate. Adjust the path if your shell differs.
+journeysAppPath: "/#/@<YOUR_ORG_TENANT>/sname:<SANDBOX>/journey-optimizer/journeys"
+
+# --- Region / API host ----------------------------------------------------
+# <<< FILL IN AFTER DISCOVERY >>>
+# The host that serves the INTERNAL journey-definition endpoint. This is NOT
+# the documented public API. You will read the real value off the `discover`
+# output (the host of the request that carries the full definition).
+#
+# Common candidates seen in the wild (DO NOT assume — verify via discover):
+#   https://journey.adobe.io
+#   https://platform.adobe.io
+#   https://<region>.journey.adobe.io
+apiBaseUrl: "https://REPLACE-ME-AFTER-DISCOVERY.adobe.io"
+
+# --- The internal definition endpoint -------------------------------------
+# <<< FILL IN AFTER DISCOVERY >>>
+# URL pattern for fetching ONE full journey definition. Use {journeyId} as the
+# placeholder; it is substituted at fetch time. This is appended to apiBaseUrl
+# UNLESS it is already an absolute URL (starts with http).
+#
+# Example shapes (illustrative ONLY — capture the real one):
+#   /journey-authoring/v1/journeys/{journeyId}
+#   /authoring/journeys/{journeyId}/definition
+definitionEndpointPattern: "/REPLACE-ME-AFTER-DISCOVERY/{journeyId}"
+
+# Endpoint that lists journeys (id + metadata). The documented public list API
+# is fine here since we only need ids. <<< VERIFY / FILL IN >>>
+listEndpointPattern: "/REPLACE-ME-AFTER-DISCOVERY/journeys"
+
+# --- Tenant headers (lifted live; these are fallbacks/overrides) ----------
+# These are normally captured automatically from your live session. Setting
+# them here lets you override or run replay without re-capture. Leave blank to
+# rely on live capture.
+headers:
+  imsOrgId: ""        # x-gw-ims-org-id  e.g. ABC123@AdobeOrg
+  apiKey: ""          # x-api-key        e.g. acp_foundation_journeys (varies)
+  sandboxName: ""     # x-sandbox-name   <<< your sandbox, e.g. "prod" >>>
+  # Authorization (Bearer) is NEVER read from config — always lifted live.
+
+# --- Discovery tuning -----------------------------------------------------
+discover:
+  # Substrings used to decide a request is "journey-related" and worth logging.
+  # Broad on purpose so you don't miss the real endpoint. Tighten later.
+  urlMatchSubstrings:
+    - "journey"
+    - "authoring"
+    - "/je/"
+    - "orchestration"
+  # Max response body bytes to read for key extraction (avoid huge payloads).
+  maxBodySnoopBytes: 2000000
+
+# --- Runtime mode ---------------------------------------------------------
+# "replay"  = lift headers, then plain HTTP GET to the definition endpoint.
+# "ui"      = drive the canvas UI and intercept the definition response.
+mode: "replay"
+
+# --- Auth / session storage ----------------------------------------------
+auth:
+  # Playwright persistent context dir. Holds cookies/session so SSO+MFA is
+  # done ONCE. Gitignored. Treat as sensitive.
+  userDataDir: ".auth/userdata"
+  # Exported storageState (cookies + origin storage) for lightweight reuse.
+  storageStatePath: ".auth/storageState.json"
+  # Headless for replay-only runs once a session exists. Interactive auth and
+  # discovery always run headed regardless of this.
+  headless: false
+
+# --- Output ---------------------------------------------------------------
+output:
+  capturesDir: "captures"   # raw fetched definitions + discovery logs
+  reportsDir: "out"         # validation reports
+
+# Where generated/authored specs are written/read.
+specsDir: "specs"
+
+# --- LLM (local Ollama) for spec extraction from BRD/TSD docs -------------
+# Used by the `check` / `extract-spec` commands to turn a prose document into a
+# structured expectation spec. Fully local via Ollama. NO prose is sent to any
+# external service when using a local model. (gemma4:31b-cloud routes through
+# ollama.com — switch model to qwen2.5:7b for fully-offline.)
+llm:
+  baseUrl: "http://localhost:11434"   # Ollama HTTP endpoint (or $OLLAMA_BASE_URL)
+  model: "gemma4:31b-cloud"           # or "qwen2.5:7b" for fully local ($OLLAMA_MODEL)
+  timeoutMs: 180000
+  temperature: 0                      # deterministic structured output

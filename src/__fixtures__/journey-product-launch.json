@@ -1,0 +1,745 @@
+{
+  "result": {
+    "_id": "e5d79786-22af-4678-af17-77c7d5f5b14f_661a4f55-9b59-4d99-9a4f-559b59dd99d0",
+    "uid": "e5d79786-22af-4678-af17-77c7d5f5b14f",
+    "name": "Product Launch Journey_InternAutomation",
+    "journey": "bdd0a5d6-dd6a-4076-a22e-5b181b679b51",
+    "journeyVersion": "1.0",
+    "state": "updated",
+    "description": "",
+    "defaultActionExecutionTimeoutInSecs": 30,
+    "defaultEntityEnrichmentTimeoutInSecs": 30,
+    "inTest": false,
+    "initialStep": "start",
+    "isDuplicated": true,
+    "isBatch": true,
+    "authoringFormatVersion": "2.0",
+    "hasInlineCampaigns": true,
+    "priority": 0,
+    "keyNamespace": "lumaEmail",
+    "timezone": {
+      "useProfileTimezone": false,
+      "zoneId": "Asia/Calcutta"
+    },
+    "reentrancePolicy": "reentrance",
+    "batchDefinition": {
+      "batchType": "eventTriggered",
+      "isRecurring": false,
+      "segmentInfo": {
+        "id": "11dd4762-b53b-4542-a57a-983ee8ba2ea2",
+        "source": "UPS",
+        "profileCount": 60,
+        "lastUpdatedTimestamp": "2026-05-31T18:49:30Z",
+        "updateFrequency": "Continuous",
+        "throttlingRatePerSec": 5000
+      },
+      "unitaryInstanceTTLInSecs": 7862400
+    },
+    "labels": [],
+    "tags": [],
+    "steps": [
+      {
+        "type": "actionStep",
+        "uid": "start",
+        "nodeId": "start",
+        "nodeName": "start",
+        "nodeType": "start",
+        "transitions": [
+          {
+            "uid": "1571666011",
+            "name": "NewProductLaunchEvent",
+            "targetStep": "294438e5-6282-43a7-b8ff-e634bcc2e64c",
+            "nodeId": "71449631-780e-441f-a6ef-f85d0a61ec5e",
+            "elementRef": {
+              "type": "event",
+              "uid": "562cea74-233e-4b9f-8e59-49efa5204cf2"
+            }
+          }
+        ]
+      },
+      {
+        "type": "actionStep",
+        "uid": "294438e5-6282-43a7-b8ff-e634bcc2e64c",
+        "nodeId": "294438e5-6282-43a7-b8ff-e634bcc2e64c",
+        "nodeName": "Read Audience",
+        "nodeType": "segmentTrigger",
+        "transitions": [
+          {
+            "uid": "106331701",
+            "targetStep": "7dcb6c7e-ed6f-42e0-8d0c-5598167639d6",
+            "nodeId": "294438e5-6282-43a7-b8ff-e634bcc2e64c"
+          }
+        ]
+      },
+      {
+        "type": "routerStep",
+        "uid": "7dcb6c7e-ed6f-42e0-8d0c-5598167639d6",
+        "nodeId": "7dcb6c7e-ed6f-42e0-8d0c-5598167639d6",
+        "nodeName": "Condition - Opted in",
+        "nodeType": "condition",
+        "transitions": [
+          {
+            "uid": "660e783c-0d4b-3216-9bb1-cf6f4f5ca68c",
+            "name": "True",
+            "targetStep": "871af99d-e265-41a6-9ccb-0b7a8d1471a5",
+            "condition": {
+              "type": "function",
+              "function": "inSegment",
+              "args": [
+                {
+                  "type": "constant",
+                  "dataType": "string",
+                  "value": "a122e38e-c3a5-4c08-8b83-675241ba6405"
+                }
+              ]
+            }
+          },
+          {
+            "uid": "547f3e1e-8276-336c-9fd9-fa88db0b4673",
+            "name": "False",
+            "targetStep": "68a315e7-2f87-4455-9537-16da4732030d",
+            "condition": {
+              "type": "function",
+              "function": "not",
+              "args": [
+                {
+                  "type": "function",
+                  "function": "inSegment",
+                  "args": [
+                    {
+                      "type": "constant",
+                      "dataType": "string",
+                      "value": "a122e38e-c3a5-4c08-8b83-675241ba6405"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "routerStep",
+        "uid": "871af99d-e265-41a6-9ccb-0b7a8d1471a5",
+        "nodeId": "871af99d-e265-41a6-9ccb-0b7a8d1471a5",
+        "nodeName": "Condition - City of profile",
+        "nodeType": "condition",
+        "transitions": [
+          {
+            "uid": "4744dc0f-f85f-3f66-ae61-f89df0e4b233",
+            "name": "Exists",
+            "targetStep": "565662eb-eade-4ebd-b803-a854b56d8363",
+            "condition": {
+              "type": "function",
+              "function": "isNotEmpty",
+              "args": [
+                {
+                  "type": "entityFieldRef",
+                  "fieldRef": "json://profile/homeAddress/city",
+                  "dataType": "string",
+                  "entity": "acppsDataPack"
+                }
+              ]
+            }
+          },
+          {
+            "uid": "e8ac2f09-16a8-3ffb-8c63-c27d06aa6d8c",
+            "name": "Does not exist",
+            "targetStep": "5f709928-52f5-4db9-91f2-50150cbd093a",
+            "condition": {
+              "type": "function",
+              "function": "not",
+              "args": [
+                {
+                  "type": "function",
+                  "function": "isNotEmpty",
+                  "args": [
+                    {
+                      "type": "entityFieldRef",
+                      "fieldRef": "json://profile/homeAddress/city",
+                      "dataType": "string",
+                      "entity": "acppsDataPack"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "routerStep",
+        "uid": "565662eb-eade-4ebd-b803-a854b56d8363",
+        "nodeId": "565662eb-eade-4ebd-b803-a854b56d8363",
+        "nodeName": "Condition - City check",
+        "nodeType": "condition",
+        "transitions": [
+          {
+            "uid": "9fc312f7-bf64-3c6a-b9fc-b6ab857318f6",
+            "name": "City same as launch",
+            "targetStep": "6d025ee3-0207-49d8-9c14-1bb534d71376",
+            "condition": {
+              "type": "function",
+              "function": "in",
+              "args": [
+                {
+                  "type": "function",
+                  "function": "toString",
+                  "args": [
+                    {
+                      "type": "entityFieldRef",
+                      "fieldRef": "json://profile/homeAddress/city",
+                      "dataType": "string",
+                      "entity": "acppsDataPack"
+                    }
+                  ]
+                },
+                {
+                  "type": "eventFieldRef",
+                  "fieldRef": "json://_acssandboxgdcthree/launchRegion/city",
+                  "dataType": "listString",
+                  "transition": "1571666011"
+                }
+              ]
+            }
+          },
+          {
+            "uid": "0cd1ceaa-2615-35bf-90b7-21fd59305c9b",
+            "name": "City not same as launch",
+            "targetStep": "bc736ca8-9b26-416f-bce5-416a87615033",
+            "condition": {
+              "type": "function",
+              "function": "not",
+              "args": [
+                {
+                  "type": "function",
+                  "function": "in",
+                  "args": [
+                    {
+                      "type": "function",
+                      "function": "toString",
+                      "args": [
+                        {
+                          "type": "entityFieldRef",
+                          "fieldRef": "json://profile/homeAddress/city",
+                          "dataType": "string",
+                          "entity": "acppsDataPack"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "eventFieldRef",
+                      "fieldRef": "json://_acssandboxgdcthree/launchRegion/city",
+                      "dataType": "listString",
+                      "transition": "1571666011"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uid": "6d025ee3-0207-49d8-9c14-1bb534d71376",
+        "nodeId": "6d025ee3-0207-49d8-9c14-1bb534d71376",
+        "nodeName": "Email - Product in stock",
+        "nodeType": "message",
+        "action": {
+          "uid": "77242452-5cb1-4ffc-93b3-f9806d4fd666",
+          "type": "unitaryMessageAction",
+          "version": 2,
+          "messageId": "9d357c11-5c55-42fd-83ed-096c2692c881",
+          "surface": {
+            "uid": "41189c56-66ff-414d-ab05-42cd998b9dcf",
+            "name": "41189c56-66ff-414d-ab05-42cd998b9dcf",
+            "channel": "email"
+          },
+          "trackingOptions": {
+            "clickTrackingEnabled": true,
+            "openTrackingEnabled": true
+          },
+          "channelOverrides": {
+            "email": {
+              "address": {
+                "type": "entityFieldRef",
+                "fieldRef": "json://profile/personalEmail/address",
+                "dataType": "string",
+                "entity": "d0fff75d-bfb7-4c2e-96b4-2c9e9cd016ed"
+              }
+            }
+          },
+          "category": "marketing"
+        },
+        "transitions": [
+          {
+            "uid": "e4118be6-8011-3d4c-abf7-ba3fed71dded",
+            "targetStep": "a239a541-00fc-495e-9fa5-4d17bc587d83"
+          }
+        ]
+      },
+      {
+        "uid": "a239a541-00fc-495e-9fa5-4d17bc587d83",
+        "nodeId": "a239a541-00fc-495e-9fa5-4d17bc587d83",
+        "nodeName": "End",
+        "nodeType": "end",
+        "transitions": []
+      },
+      {
+        "uid": "bc736ca8-9b26-416f-bce5-416a87615033",
+        "nodeId": "bc736ca8-9b26-416f-bce5-416a87615033",
+        "nodeName": "End",
+        "nodeType": "end",
+        "transitions": []
+      },
+      {
+        "uid": "5f709928-52f5-4db9-91f2-50150cbd093a",
+        "nodeId": "5f709928-52f5-4db9-91f2-50150cbd093a",
+        "nodeName": "End",
+        "nodeType": "end",
+        "transitions": []
+      },
+      {
+        "uid": "68a315e7-2f87-4455-9537-16da4732030d",
+        "nodeId": "68a315e7-2f87-4455-9537-16da4732030d",
+        "nodeName": "End",
+        "nodeType": "end",
+        "transitions": []
+      }
+    ],
+    "ui": {
+      "nodes": {
+        "start": {
+          "id": "start",
+          "x": 20,
+          "y": 300,
+          "size": 8,
+          "label": "start",
+          "icon": "",
+          "name": "",
+          "type": "start"
+        },
+        "a239a541-00fc-495e-9fa5-4d17bc587d83": {
+          "id": "a239a541-00fc-495e-9fa5-4d17bc587d83",
+          "x": 1946,
+          "y": 300,
+          "size": 48,
+          "label": "End",
+          "icon": "stopCircle",
+          "name": "end",
+          "type": "end"
+        },
+        "71449631-780e-441f-a6ef-f85d0a61ec5e": {
+          "id": "71449631-780e-441f-a6ef-f85d0a61ec5e",
+          "x": 236,
+          "y": 300,
+          "size": 48,
+          "label": "NewProductLaunchEvent",
+          "icon": "business",
+          "subtype": "business",
+          "name": "562cea74-233e-4b9f-8e59-49efa5204cf2",
+          "type": "event",
+          "data": {
+            "label": "",
+            "description": "Event that gets triggered when there is a new product launch/restock.",
+            "uid": "562cea74-233e-4b9f-8e59-49efa5204cf2",
+            "eventId": "1465e1bc66ed0a83c0c8dc787b1cc7a1ee34bae69223e2f75e793da644bc2698",
+            "eventCategory": "business"
+          }
+        },
+        "294438e5-6282-43a7-b8ff-e634bcc2e64c": {
+          "id": "294438e5-6282-43a7-b8ff-e634bcc2e64c",
+          "x": 460.75,
+          "y": 300,
+          "size": 48,
+          "label": "Read Audience",
+          "icon": "segmentTrigger",
+          "name": "segmentTrigger",
+          "type": "segmentTrigger",
+          "data": {
+            "segment": {
+              "name": "Subscription - New_Product_Launch_Sign_Up",
+              "id": "11dd4762-b53b-4542-a57a-983ee8ba2ea2"
+            },
+            "namespaceId": "lumaEmail",
+            "throttlingRatePerSec": 5000,
+            "label": "",
+            "deltaIsOn": false,
+            "isMultipleReentrance": false
+          }
+        },
+        "7dcb6c7e-ed6f-42e0-8d0c-5598167639d6": {
+          "id": "7dcb6c7e-ed6f-42e0-8d0c-5598167639d6",
+          "x": 686,
+          "y": 300,
+          "size": 48,
+          "label": "Condition",
+          "icon": "unmerge",
+          "name": "condition",
+          "type": "condition",
+          "data": {
+            "label": "Opted in",
+            "type": "resource",
+            "fallbackOnTimeoutOrError": false,
+            "conditions": [
+              {
+                "uid": "f729cec6-31f9-4909-8758-1a56fb714160",
+                "name": "True",
+                "label": "Label",
+                "description": "",
+                "expression": "inSegment(\"Email Opt In\")",
+                "expressionKeys": {}
+              },
+              {
+                "uid": "8720f69b-141e-4ee8-8003-b48a9f6105cc",
+                "name": "False",
+                "description": "Opposite of all conditions",
+                "conditionType": "opposite"
+              }
+            ]
+          }
+        },
+        "871af99d-e265-41a6-9ccb-0b7a8d1471a5": {
+          "id": "871af99d-e265-41a6-9ccb-0b7a8d1471a5",
+          "x": 986,
+          "y": 300,
+          "size": 48,
+          "label": "Condition",
+          "icon": "unmerge",
+          "name": "condition",
+          "type": "condition",
+          "inc": 1,
+          "data": {
+            "label": "City of profile",
+            "type": "resource",
+            "fallbackOnTimeoutOrError": false,
+            "conditions": [
+              {
+                "uid": "766257f0-b948-46ba-96d1-7ac720b546d6",
+                "name": "Exists",
+                "label": "Label",
+                "description": "",
+                "expression": "isNotEmpty(#{ExperiencePlatform.ProfileFieldGroup.profile.homeAddress.city})",
+                "expressionKeys": {}
+              },
+              {
+                "uid": "85d8870f-1b97-40fd-98c4-3fd94d3a5379",
+                "name": "Does not exist",
+                "description": "Opposite of all conditions",
+                "conditionType": "opposite"
+              }
+            ]
+          }
+        },
+        "68a315e7-2f87-4455-9537-16da4732030d": {
+          "id": "68a315e7-2f87-4455-9537-16da4732030d",
+          "x": 946,
+          "y": 575,
+          "size": 48,
+          "label": "End",
+          "icon": "stopCircle",
+          "name": "end",
+          "type": "end"
+        },
+        "5f709928-52f5-4db9-91f2-50150cbd093a": {
+          "id": "5f709928-52f5-4db9-91f2-50150cbd093a",
+          "x": 1296,
+          "y": 525,
+          "size": 48,
+          "label": "End",
+          "icon": "stopCircle",
+          "name": "end",
+          "type": "end"
+        },
+        "565662eb-eade-4ebd-b803-a854b56d8363": {
+          "id": "565662eb-eade-4ebd-b803-a854b56d8363",
+          "x": 1311,
+          "y": 300,
+          "size": 48,
+          "label": "Condition",
+          "icon": "unmerge",
+          "name": "condition",
+          "type": "condition",
+          "inc": 2,
+          "data": {
+            "label": "City check",
+            "type": "resource",
+            "fallbackOnTimeoutOrError": false,
+            "conditions": [
+              {
+                "uid": "71df1aa1-ca8a-49b6-9220-e845051023c4",
+                "name": "City same as launch",
+                "label": "Label",
+                "description": "",
+                "expression": "in(toString(#{ExperiencePlatform.ProfileFieldGroup.profile.homeAddress.city}),@{71449631-780e-441f-a6ef-f85d0a61ec5e._acssandboxgdcthree.launchRegion.city})",
+                "expressionKeys": {}
+              },
+              {
+                "uid": "21cadf99-c3a6-4238-867b-5a960234e0ec",
+                "name": "City not same as launch",
+                "description": "Opposite of all conditions",
+                "conditionType": "opposite"
+              }
+            ]
+          }
+        },
+        "bc736ca8-9b26-416f-bce5-416a87615033": {
+          "id": "bc736ca8-9b26-416f-bce5-416a87615033",
+          "x": 1596,
+          "y": 525,
+          "size": 48,
+          "label": "End",
+          "icon": "stopCircle",
+          "name": "end",
+          "type": "end"
+        },
+        "6d025ee3-0207-49d8-9c14-1bb534d71376": {
+          "id": "6d025ee3-0207-49d8-9c14-1bb534d71376",
+          "x": 1711,
+          "y": 300,
+          "size": 48,
+          "label": "Email",
+          "icon": "email",
+          "subtype": "email",
+          "name": "email",
+          "type": "message",
+          "data": {
+            "nodeType": "message",
+            "actionUID": "77242452-5cb1-4ffc-93b3-f9806d4fd666",
+            "label": "Product in stock",
+            "description": "",
+            "category": "marketing",
+            "surfaceId": "41189c56-66ff-414d-ab05-42cd998b9dcf",
+            "messageId": "9d357c11-5c55-42fd-83ed-096c2692c881",
+            "fallbackOnTimeoutOrError": false,
+            "sendTimeOptimizationIsOn": false,
+            "trackingOptions": {
+              "clickTrackingEnabled": true,
+              "openTrackingEnabled": true
+            },
+            "channelOverrides": [
+              {
+                "name": "address",
+                "expression": {
+                  "plainText": "#{ExperiencePlatform.fieldgroup1.profile.personalEmail.address}",
+                  "parameters": []
+                },
+                "channel": "email",
+                "isDefaultValue": false
+              }
+            ]
+          }
+        }
+      },
+      "edges": {
+        "42bfec9c-6c5e-4de5-90a6-9a0812144068": {
+          "id": "42bfec9c-6c5e-4de5-90a6-9a0812144068",
+          "label": "",
+          "source": {
+            "x": 31,
+            "y": 300,
+            "size": 8,
+            "elementId": "start"
+          },
+          "target": {
+            "x": 236,
+            "y": 300,
+            "size": 48,
+            "elementId": "71449631-780e-441f-a6ef-f85d0a61ec5e"
+          },
+          "connected": true,
+          "labelBoxWidth": 0
+        },
+        "69a54349-6180-4928-8065-8913acad50c7": {
+          "id": "69a54349-6180-4928-8065-8913acad50c7",
+          "label": "",
+          "source": {
+            "x": 236,
+            "y": 300,
+            "size": 48,
+            "elementId": "71449631-780e-441f-a6ef-f85d0a61ec5e"
+          },
+          "target": {
+            "x": 461,
+            "y": 300,
+            "size": 48,
+            "elementId": "294438e5-6282-43a7-b8ff-e634bcc2e64c"
+          },
+          "connected": true,
+          "labelBoxWidth": 0
+        },
+        "2bde3855-7487-41f0-9ee9-3a7096b769e8": {
+          "id": "2bde3855-7487-41f0-9ee9-3a7096b769e8",
+          "label": "",
+          "source": {
+            "x": 461,
+            "y": 300,
+            "size": 48,
+            "elementId": "294438e5-6282-43a7-b8ff-e634bcc2e64c"
+          },
+          "target": {
+            "x": 686,
+            "y": 300,
+            "size": 48,
+            "elementId": "7dcb6c7e-ed6f-42e0-8d0c-5598167639d6"
+          },
+          "connected": true,
+          "labelBoxWidth": 0
+        },
+        "f729cec6-31f9-4909-8758-1a56fb714160": {
+          "id": "f729cec6-31f9-4909-8758-1a56fb714160",
+          "label": "True",
+          "source": {
+            "x": 686,
+            "y": 300,
+            "size": 48,
+            "elementId": "7dcb6c7e-ed6f-42e0-8d0c-5598167639d6"
+          },
+          "target": {
+            "x": 986,
+            "y": 300,
+            "size": 48,
+            "elementId": "871af99d-e265-41a6-9ccb-0b7a8d1471a5"
+          },
+          "type": "condition",
+          "connected": true,
+          "labelBoxWidth": 47
+        },
+        "766257f0-b948-46ba-96d1-7ac720b546d6": {
+          "id": "766257f0-b948-46ba-96d1-7ac720b546d6",
+          "label": "Exists",
+          "source": {
+            "x": 986,
+            "y": 300,
+            "size": 48,
+            "elementId": "871af99d-e265-41a6-9ccb-0b7a8d1471a5"
+          },
+          "target": {
+            "x": 1311,
+            "y": 300,
+            "size": 48,
+            "elementId": "565662eb-eade-4ebd-b803-a854b56d8363"
+          },
+          "type": "condition",
+          "connected": true,
+          "labelBoxWidth": 59
+        },
+        "8720f69b-141e-4ee8-8003-b48a9f6105cc": {
+          "id": "8720f69b-141e-4ee8-8003-b48a9f6105cc",
+          "label": "False",
+          "source": {
+            "x": 686,
+            "y": 300,
+            "size": 48,
+            "elementId": "7dcb6c7e-ed6f-42e0-8d0c-5598167639d6"
+          },
+          "target": {
+            "x": 946,
+            "y": 575,
+            "size": 48,
+            "elementId": "68a315e7-2f87-4455-9537-16da4732030d"
+          },
+          "type": "opposite",
+          "connected": true,
+          "labelBoxWidth": 59
+        },
+        "85d8870f-1b97-40fd-98c4-3fd94d3a5379": {
+          "id": "85d8870f-1b97-40fd-98c4-3fd94d3a5379",
+          "label": "Does not exist",
+          "source": {
+            "x": 986,
+            "y": 300,
+            "size": 48,
+            "elementId": "871af99d-e265-41a6-9ccb-0b7a8d1471a5"
+          },
+          "target": {
+            "x": 1296,
+            "y": 525,
+            "size": 48,
+            "elementId": "5f709928-52f5-4db9-91f2-50150cbd093a"
+          },
+          "type": "opposite",
+          "connected": true,
+          "labelBoxWidth": 95
+        },
+        "71df1aa1-ca8a-49b6-9220-e845051023c4": {
+          "id": "71df1aa1-ca8a-49b6-9220-e845051023c4",
+          "label": "City same as launch",
+          "source": {
+            "x": 1311,
+            "y": 300,
+            "size": 48,
+            "elementId": "565662eb-eade-4ebd-b803-a854b56d8363"
+          },
+          "target": {
+            "x": 1711,
+            "y": 300,
+            "size": 48,
+            "elementId": "6d025ee3-0207-49d8-9c14-1bb534d71376"
+          },
+          "type": "condition",
+          "connected": true,
+          "labelBoxWidth": 118
+        },
+        "21cadf99-c3a6-4238-867b-5a960234e0ec": {
+          "id": "21cadf99-c3a6-4238-867b-5a960234e0ec",
+          "label": "City not same as launch",
+          "source": {
+            "x": 1311,
+            "y": 300,
+            "size": 48,
+            "elementId": "565662eb-eade-4ebd-b803-a854b56d8363"
+          },
+          "target": {
+            "x": 1596,
+            "y": 525,
+            "size": 48,
+            "elementId": "bc736ca8-9b26-416f-bce5-416a87615033"
+          },
+          "type": "opposite",
+          "connected": true,
+          "labelBoxWidth": 118
+        },
+        "510f4dcc-46ff-4b0c-86d4-3769a67a473a": {
+          "id": "510f4dcc-46ff-4b0c-86d4-3769a67a473a",
+          "label": "",
+          "source": {
+            "x": 1711,
+            "y": 300,
+            "size": 48,
+            "elementId": "6d025ee3-0207-49d8-9c14-1bb534d71376"
+          },
+          "target": {
+            "x": 1946,
+            "y": 300,
+            "size": 48,
+            "elementId": "a239a541-00fc-495e-9fa5-4d17bc587d83"
+          },
+          "connected": true,
+          "labelBoxWidth": 0
+        }
+      },
+      "version": 3,
+      "testErrors": []
+    },
+    "metadata": {
+      "createdBy": "Anagha Srinivasa",
+      "createdById": "7DA9428E652E2C550A495E46@c79e7d7462ab2674495c42.e",
+      "lastModifiedBy": "Anagha Srinivasa",
+      "lastModifiedById": "7DA9428E652E2C550A495E46@c79e7d7462ab2674495c42.e",
+      "createdAt": "2026-06-02T08:16:35.590165731Z",
+      "lastModifiedAt": "2026-06-02T10:26:24.260379142Z"
+    },
+    "orgId": "C73F174362AB26490A495EC6@AdobeOrg",
+    "tenantId": "prod",
+    "reviewState": "Draft",
+    "sandboxName": "capstone-sandbox-5",
+    "sandboxId": "661a4f55-9b59-4d99-9a4f-559b59dd99d0",
+    "isLatest": true,
+    "mergePolicy": {
+      "id": "89227066-50e5-424b-955a-f6e0090e072c",
+      "name": "Default Timebased"
+    },
+    "activePolicyExists": false
+  }
+}
